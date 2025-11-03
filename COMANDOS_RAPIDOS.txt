@@ -1,0 +1,262 @@
+═══════════════════════════════════════════════════════════════════════════
+  COMANDOS RÁPIDOS - MÓDULOS MAGISK PARA NFC GATE
+═══════════════════════════════════════════════════════════════════════════
+
+📥 DESCARGAR MÓDULOS
+═══════════════════════════════════════════════════════════════════════════
+
+# Descarga automática de todos los módulos
+./download_all_modules.sh
+
+# Búsqueda y descarga selectiva
+./magisk_nfc_module_finder.sh
+
+# Búsqueda avanzada con Python
+python3 search_nfc_modules.py
+
+═══════════════════════════════════════════════════════════════════════════
+📲 INSTALAR EN DISPOSITIVO
+═══════════════════════════════════════════════════════════════════════════
+
+# Instalación automática completa
+./nfc_module_installer.sh
+
+# Verificar conexión ADB
+adb devices
+
+# Verificar root
+adb shell su -c "id"
+
+# Verificar Magisk
+adb shell su -c "magisk -v"
+
+═══════════════════════════════════════════════════════════════════════════
+📦 INSTALACIÓN MANUAL DE MÓDULOS
+═══════════════════════════════════════════════════════════════════════════
+
+# Copiar módulos al dispositivo
+adb push magisk_nfc_modules/*.zip /sdcard/Download/
+
+# Instalar módulo Magisk (.zip)
+adb shell su -c "magisk --install-module /sdcard/Download/[modulo].zip"
+
+# Instalar módulo Xposed (.apk)
+adb install magisk_nfc_modules/[modulo].apk
+
+# Reiniciar dispositivo
+adb reboot
+
+═══════════════════════════════════════════════════════════════════════════
+🔧 CONFIGURACIÓN DE MAGISK
+═══════════════════════════════════════════════════════════════════════════
+
+# Listar módulos instalados
+adb shell su -c "magisk --list"
+
+# Habilitar Zygisk (necesario para Shamiko)
+adb shell su -c "magisk --enable-zygisk"
+adb reboot
+
+# Deshabilitar Zygisk
+adb shell su -c "magisk --disable-zygisk"
+
+# Eliminar módulo
+adb shell su -c "magisk --remove-module [nombre_modulo]"
+
+═══════════════════════════════════════════════════════════════════════════
+📋 ORDEN DE INSTALACIÓN RECOMENDADO
+═══════════════════════════════════════════════════════════════════════════
+
+1. LSPosed Framework
+   adb shell su -c "magisk --install-module /sdcard/Download/LSPosed-*.zip"
+   adb reboot
+
+2. Habilitar Zygisk
+   adb shell su -c "magisk --enable-zygisk"
+   adb reboot
+
+3. Shamiko (Hide Root)
+   adb shell su -c "magisk --install-module /sdcard/Download/Shamiko-*.zip"
+   adb reboot
+
+4. MagiskHide Props Config
+   adb shell su -c "magisk --install-module /sdcard/Download/MagiskHidePropsConf*.zip"
+   adb reboot
+
+5. Módulos NFC específicos
+   adb shell su -c "magisk --install-module /sdcard/Download/magisk-enable-mifare-classic.zip"
+   adb reboot
+
+6. Módulos Xposed (.apk)
+   adb install magisk_nfc_modules/XPrivacyLua-*.apk
+   adb install magisk_nfc_modules/XLogger-*.apk
+   # Activar en LSPosed Manager y reiniciar
+
+═══════════════════════════════════════════════════════════════════════════
+🔍 VERIFICACIÓN Y DEBUGGING
+═══════════════════════════════════════════════════════════════════════════
+
+# Ver logs de Magisk
+adb shell su -c "magisk --log"
+
+# Ver logs del sistema
+adb logcat | grep -i magisk
+adb logcat | grep -i nfc
+
+# Verificar permisos de NFC Gate
+adb shell dumpsys package com.example.nfcgate | grep permission
+
+# Verificar estado de NFC
+adb shell dumpsys nfc
+
+# Verificar módulos LSPosed activos
+adb shell su -c "ls -la /data/adb/lspd/modules/"
+
+═══════════════════════════════════════════════════════════════════════════
+🛠️ SOLUCIÓN DE PROBLEMAS
+═══════════════════════════════════════════════════════════════════════════
+
+# Reiniciar servidor ADB
+adb kill-server
+adb start-server
+
+# Entrar en modo seguro de Magisk (deshabilita todos los módulos)
+# Apaga el dispositivo y enciende manteniendo presionado Volumen Abajo
+
+# Desinstalar módulo problemático
+adb shell su -c "magisk --remove-module [nombre_modulo]"
+adb reboot
+
+# Limpiar caché de Magisk
+adb shell su -c "rm -rf /data/adb/magisk/*cache*"
+adb reboot
+
+# Reinstalar Magisk (si es necesario)
+# Flashea el Magisk.apk renombrado a .zip desde recovery
+
+═══════════════════════════════════════════════════════════════════════════
+📱 COMANDOS ÚTILES DE ADB
+═══════════════════════════════════════════════════════════════════════════
+
+# Captura de pantalla
+adb shell screencap /sdcard/screenshot.png
+adb pull /sdcard/screenshot.png
+
+# Grabar pantalla
+adb shell screenrecord /sdcard/video.mp4
+# Ctrl+C para detener
+adb pull /sdcard/video.mp4
+
+# Abrir app
+adb shell am start -n com.example.nfcgate/.MainActivity
+
+# Forzar cierre de app
+adb shell am force-stop com.example.nfcgate
+
+# Limpiar datos de app
+adb shell pm clear com.example.nfcgate
+
+# Backup de app
+adb backup -f nfcgate_backup.ab com.example.nfcgate
+
+# Restaurar backup
+adb restore nfcgate_backup.ab
+
+═══════════════════════════════════════════════════════════════════════════
+🔐 COMANDOS DE SEGURIDAD
+═══════════════════════════════════════════════════════════════════════════
+
+# Verificar SafetyNet (requiere app)
+adb shell su -c "magisk --sqlite 'SELECT * FROM policies'"
+
+# Verificar apps con acceso root
+adb shell su -c "magisk --sqlite 'SELECT * FROM policies WHERE policy=2'"
+
+# Revocar acceso root de una app
+adb shell su -c "magisk --sqlite 'UPDATE policies SET policy=0 WHERE package_name=\"com.example.app\"'"
+
+═══════════════════════════════════════════════════════════════════════════
+📊 INFORMACIÓN DEL SISTEMA
+═══════════════════════════════════════════════════════════════════════════
+
+# Información del dispositivo
+adb shell getprop ro.product.model
+adb shell getprop ro.build.version.release
+adb shell getprop ro.build.version.sdk
+
+# Espacio disponible
+adb shell df -h
+
+# Memoria RAM
+adb shell cat /proc/meminfo | grep MemTotal
+
+# CPU
+adb shell cat /proc/cpuinfo | grep "model name"
+
+# Batería
+adb shell dumpsys battery
+
+═══════════════════════════════════════════════════════════════════════════
+🌐 DESCARGAS DIRECTAS (CURL/WGET)
+═══════════════════════════════════════════════════════════════════════════
+
+# LSPosed Framework
+curl -L -o LSPosed.zip "https://github.com/LSPosed/LSPosed/releases/download/v1.9.2/LSPosed-v1.9.2-7024-zygisk-release.zip"
+
+# Shamiko
+curl -L -o Shamiko.zip "https://github.com/LSPosed/LSPosed.github.io/releases/download/shamiko-366/Shamiko-v0.7.4-366-release.zip"
+
+# NeoZygisk
+curl -L -o NeoZygisk.zip "https://github.com/JingMatrix/NeoZygisk/releases/download/v2.2/NeoZygisk-v2.2-266-release.zip"
+
+# MagiskHide Props Config
+curl -L -o MagiskHidePropsConf.zip "https://github.com/Didgeridoohan/MagiskHidePropsConf/releases/download/v6.1.2/MagiskHidePropsConf_v6.1.2.zip"
+
+# XPrivacyLua
+curl -L -o XPrivacyLua.apk "https://github.com/M66B/XPrivacyLua/releases/download/1.32/XPrivacyLua-1.32-release.apk"
+
+# XLogger
+curl -L -o XLogger.apk "https://github.com/Xposed-Modules-Repo/com.luigivampa92.xlogger/releases/download/2-0.7.1/com.luigivampa92.xlogger_0.7.1_release_20032023_1720.apk"
+
+# AppOpsX
+curl -L -o AppOpsX.apk "https://github.com/8enet/AppOpsX/releases/download/v1.8.0/AppOpsX-v1.8.0.apk"
+
+# Nethunter for KSU
+curl -L -o Nethunter.zip "https://github.com/shakir2117/Nethunter_4_KSU/releases/download/v1.0/kalifs-minimal-arm64-KSU.zip"
+
+# NFC Tools
+curl -L -o NFCTools.apk "https://f-droid.org/repo/com.wakdev.wdnfc_32.apk"
+
+═══════════════════════════════════════════════════════════════════════════
+🚀 SCRIPT TODO-EN-UNO
+═══════════════════════════════════════════════════════════════════════════
+
+# Descargar, instalar y configurar todo automáticamente
+./download_all_modules.sh && ./nfc_module_installer.sh
+
+═══════════════════════════════════════════════════════════════════════════
+📖 DOCUMENTACIÓN
+═══════════════════════════════════════════════════════════════════════════
+
+# Ver guía completa
+cat README_NFC_MODULES.md
+
+# Ver lista de enlaces
+cat ENLACES_DESCARGA_NFC.txt
+
+# Ver este archivo
+cat COMANDOS_RAPIDOS.txt
+
+═══════════════════════════════════════════════════════════════════════════
+⚠️ IMPORTANTE
+═══════════════════════════════════════════════════════════════════════════
+
+1. SIEMPRE haz backup antes de instalar módulos
+2. Instala módulos de UNO EN UNO y reinicia entre cada uno
+3. Lee la documentación de cada módulo antes de instalar
+4. Verifica compatibilidad con tu versión de Android
+5. Usa estas herramientas solo para propósitos legales y educativos
+
+═══════════════════════════════════════════════════════════════════════════
+Generado: 2025-11-03
+═══════════════════════════════════════════════════════════════════════════

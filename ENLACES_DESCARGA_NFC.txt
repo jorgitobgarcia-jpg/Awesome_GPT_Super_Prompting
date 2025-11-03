@@ -1,0 +1,199 @@
+═══════════════════════════════════════════════════════════════════════════
+  ENLACES DIRECTOS DE DESCARGA - MÓDULOS MAGISK PARA NFC GATE
+═══════════════════════════════════════════════════════════════════════════
+
+📱 MÓDULOS ESENCIALES PARA NFC GATE
+═══════════════════════════════════════════════════════════════════════════
+
+1. LSPosed Framework (OBLIGATORIO)
+   ├─ Descripción: Framework base para módulos Xposed en Magisk
+   ├─ Repositorio: https://github.com/LSPosed/LSPosed
+   ├─ Último Release: https://github.com/LSPosed/LSPosed/releases/latest
+   └─ Descarga Directa: https://github.com/LSPosed/LSPosed/releases/download/v1.9.2/LSPosed-v1.9.2-7024-zygisk-release.zip
+
+2. Shamiko (Zygisk - Hide Root)
+   ├─ Descripción: Oculta root de apps bancarias y NFC Gate
+   ├─ Repositorio: https://github.com/LSPosed/LSPosed.github.io
+   ├─ Último Release: https://github.com/LSPosed/LSPosed.github.io/releases
+   └─ Descarga Directa: https://github.com/LSPosed/LSPosed.github.io/releases/download/shamiko-366/Shamiko-v0.7.4-366-release.zip
+
+3. NeoZygisk
+   ├─ Descripción: Alternativa moderna a Zygisk
+   ├─ Repositorio: https://github.com/JingMatrix/NeoZygisk
+   ├─ Último Release: https://github.com/JingMatrix/NeoZygisk/releases/latest
+   ├─ Descarga Release: https://github.com/JingMatrix/NeoZygisk/releases/download/v2.2/NeoZygisk-v2.2-266-release.zip
+   └─ Descarga Debug: https://github.com/JingMatrix/NeoZygisk/releases/download/v2.2/NeoZygisk-v2.2-266-debug.zip
+
+4. MagiskHide Props Config
+   ├─ Descripción: Oculta propiedades del sistema para evitar detección
+   ├─ Repositorio: https://github.com/Didgeridoohan/MagiskHidePropsConf
+   ├─ Último Release: https://github.com/Didgeridoohan/MagiskHidePropsConf/releases/latest
+   └─ Descarga Directa: https://github.com/Didgeridoohan/MagiskHidePropsConf/releases/download/v6.1.2/MagiskHidePropsConf_v6.1.2.zip
+
+═══════════════════════════════════════════════════════════════════════════
+📡 MÓDULOS ESPECÍFICOS PARA NFC
+═══════════════════════════════════════════════════════════════════════════
+
+5. Magisk Enable MIFARE Classic
+   ├─ Descripción: Habilita soporte para tarjetas MIFARE Classic
+   ├─ Repositorio: https://github.com/theAkito/magisk-enable-mifare-classic
+   ├─ Último Release: https://github.com/theAkito/magisk-enable-mifare-classic/releases/latest
+   └─ Descarga Directa: https://github.com/theAkito/magisk-enable-mifare-classic/releases/download/v1.0.0/magisk-enable-mifare-classic.zip
+
+6. Minimal NXP NFC Framework
+   ├─ Descripción: Framework mínimo para chips NXP NFC
+   ├─ Repositorio: https://github.com/k0mraid3/Magisk-Module-Minimal-NXP-NFC-Framework
+   ├─ Descarga: https://github.com/k0mraid3/Magisk-Module-Minimal-NXP-NFC-Framework/archive/refs/heads/main.zip
+   └─ Nota: Requiere compilación manual
+
+7. PME NFC Fix (Para dispositivos PME)
+   ├─ Descripción: Fix para NFC en dispositivos PME
+   ├─ Repositorio: https://github.com/tabp0le/pme-nfc-fix-magisk
+   └─ Descarga: https://github.com/tabp0le/pme-nfc-fix-magisk/archive/refs/heads/master.zip
+
+8. Magisk Silencer NFC
+   ├─ Descripción: Silencia notificaciones NFC molestas
+   ├─ Repositorio: https://github.com/f4bio/magisk-silencer-nfc
+   └─ Descarga: https://github.com/f4bio/magisk-silencer-nfc/archive/refs/heads/master.zip
+
+═══════════════════════════════════════════════════════════════════════════
+🔐 MÓDULOS XPOSED PARA PRIVACIDAD Y SEGURIDAD
+═══════════════════════════════════════════════════════════════════════════
+
+9. XPrivacyLua
+   ├─ Descripción: Control granular de permisos de apps
+   ├─ Repositorio: https://github.com/M66B/XPrivacyLua
+   ├─ Último Release: https://github.com/M66B/XPrivacyLua/releases/latest
+   └─ Descarga APK: https://github.com/M66B/XPrivacyLua/releases/download/1.32/XPrivacyLua-1.32-release.apk
+
+10. JustTrustMe (SSL Bypass)
+    ├─ Descripción: Bypass SSL pinning para interceptar tráfico NFC
+    ├─ Repositorio: https://github.com/Fuzion24/JustTrustMe
+    └─ Descarga APK: https://github.com/Fuzion24/JustTrustMe/releases/download/v2/JustTrustMe.apk
+
+11. Trust Me Already (Alternativa)
+    ├─ Descripción: Bypass certificados SSL
+    ├─ Repositorio: https://github.com/ViRb3/TrustMeAlready
+    └─ Descarga: https://github.com/ViRb3/TrustMeAlready/releases/latest
+
+12. XLogger
+    ├─ Descripción: Logger para debugging de apps NFC
+    ├─ Repositorio: https://github.com/Xposed-Modules-Repo/com.luigivampa92.xlogger
+    └─ Descarga Directa: https://github.com/Xposed-Modules-Repo/com.luigivampa92.xlogger/releases/download/2-0.7.1/com.luigivampa92.xlogger_0.7.1_release_20032023_1720.apk
+
+13. AppOpsX
+    ├─ Descripción: Gestión avanzada de permisos
+    ├─ Repositorio: https://github.com/8enet/AppOpsX
+    ├─ Último Release: https://github.com/8enet/AppOpsX/releases/latest
+    └─ Descarga APK: https://github.com/8enet/AppOpsX/releases/download/v1.8.0/AppOpsX-v1.8.0.apk
+
+14. Inspeckage
+    ├─ Descripción: Análisis dinámico de apps (ver cómo usan NFC)
+    ├─ Repositorio: https://github.com/ac-pm/Inspeckage
+    └─ Descarga: https://github.com/ac-pm/Inspeckage/releases/latest
+
+═══════════════════════════════════════════════════════════════════════════
+🛠️ MÓDULOS ADICIONALES ÚTILES
+═══════════════════════════════════════════════════════════════════════════
+
+15. Nethunter for KSU
+    ├─ Descripción: Herramientas de pentesting incluyendo NFC
+    ├─ Repositorio: https://github.com/shakir2117/Nethunter_4_KSU
+    └─ Descarga: https://github.com/shakir2117/Nethunter_4_KSU/releases/download/v1.0/kalifs-minimal-arm64-KSU.zip
+
+16. Quick Charge Persist Module
+    ├─ Descripción: Optimización de carga (útil para sesiones largas NFC)
+    ├─ Repositorio: https://github.com/HDevices/Quick-Charge-Persist-Module
+    └─ Descarga: https://github.com/HDevices/Quick-Charge-Persist-Module/releases/latest
+
+17. POCO X3 Game Module
+    ├─ Descripción: Optimización de rendimiento (si tienes POCO X3)
+    ├─ Repositorio: https://github.com/mushonnip/pocox3gamemodule
+    └─ Descarga: https://github.com/mushonnip/pocox3gamemodule/releases/latest
+
+═══════════════════════════════════════════════════════════════════════════
+🔍 MÓDULOS ADICIONALES ENCONTRADOS EN BÚSQUEDA
+═══════════════════════════════════════════════════════════════════════════
+
+18. NFCScreenOff
+    ├─ Descripción: Permite NFC con pantalla apagada
+    ├─ Repositorio: https://github.com/Magisk-Modules-Repo/NFCScreenOff
+    └─ Descarga: https://github.com/Magisk-Modules-Repo/NFCScreenOff/archive/refs/heads/master.zip
+
+19. NFC Enabler
+    ├─ Descripción: Fuerza habilitación de NFC en dispositivos sin soporte oficial
+    ├─ Búsqueda: https://github.com/search?q=nfc+enabler+magisk
+    └─ Nota: Buscar en XDA Developers
+
+20. HCE Emulator
+    ├─ Descripción: Emulación avanzada de tarjetas HCE
+    ├─ Búsqueda: https://github.com/search?q=hce+emulator+magisk
+    └─ Nota: Verificar compatibilidad con NFC Gate
+
+21. NFC Tools (Complemento - No es módulo)
+    ├─ Descripción: App para dump/lectura de tarjetas
+    ├─ F-Droid: https://f-droid.org/packages/com.wakdev.wdnfc/
+    └─ Descarga APK: https://f-droid.org/repo/com.wakdev.wdnfc_32.apk
+
+═══════════════════════════════════════════════════════════════════════════
+📋 COMANDOS DE INSTALACIÓN
+═══════════════════════════════════════════════════════════════════════════
+
+# Descargar todos los módulos con wget:
+wget -P magisk_nfc_modules/ [URL_DEL_MODULO]
+
+# O con curl:
+curl -L -o magisk_nfc_modules/[nombre].zip [URL_DEL_MODULO]
+
+# Instalar módulos Magisk (.zip):
+adb push magisk_nfc_modules/*.zip /sdcard/Download/
+adb shell su -c "magisk --install-module /sdcard/Download/[modulo].zip"
+adb reboot
+
+# Instalar módulos Xposed (.apk):
+adb install magisk_nfc_modules/[modulo].apk
+# Luego activar en LSPosed Manager
+
+# Habilitar Zygisk (necesario para Shamiko):
+adb shell su -c "magisk --enable-zygisk"
+adb reboot
+
+# Verificar módulos instalados:
+adb shell su -c "magisk --list"
+
+═══════════════════════════════════════════════════════════════════════════
+⚠️ NOTAS IMPORTANTES
+═══════════════════════════════════════════════════════════════════════════
+
+1. SIEMPRE haz backup completo antes de instalar módulos
+2. Instala LSPosed PRIMERO antes que cualquier módulo Xposed
+3. Habilita Zygisk en Magisk antes de instalar Shamiko
+4. Algunos módulos pueden entrar en conflicto - instala de uno en uno
+5. Reinicia después de cada instalación para verificar estabilidad
+6. Lee la documentación de cada módulo antes de instalar
+7. Verifica compatibilidad con tu versión de Android
+8. Algunos enlaces pueden requerir compilación manual
+
+═══════════════════════════════════════════════════════════════════════════
+🔗 RECURSOS ADICIONALES
+═══════════════════════════════════════════════════════════════════════════
+
+• XDA Developers NFC Forum:
+  https://forum.xda-developers.com/search/?q=nfc+gate
+
+• Magisk Module Repository:
+  https://github.com/Magisk-Modules-Repo
+
+• LSPosed Module Repository:
+  https://github.com/Xposed-Modules-Repo
+
+• NFC Gate Official:
+  https://github.com/nfcgate/nfcgate
+
+• F-Droid (Apps de código abierto):
+  https://f-droid.org/
+
+═══════════════════════════════════════════════════════════════════════════
+Generado: 2025-11-03
+Versión: 1.0
+═══════════════════════════════════════════════════════════════════════════
